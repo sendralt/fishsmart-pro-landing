@@ -1,0 +1,57 @@
+# FishSmart Pro Landing Page - Hostinger .htaccess
+# Place this in public_html alongside index.html
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Remove www (optional - uncomment if you want non-www)
+# RewriteCond %{HTTP_HOST} ^www\.fishsmart-pro\.com$ [NC]
+# RewriteRule ^(.*)$ https://fishsmart-pro.com/$1 [L,R=301]
+
+# SEO: Redirect fishsmart.pro old domain (if you ever point it here)
+# RewriteCond %{HTTP_HOST} ^fishsmart\.pro$ [NC]
+# RewriteRule ^(.*)$ https://fishsmart-pro.com/$1 [L,R=301]
+
+# Redirect alternate pages to clean URLs
+RewriteRule ^fishbrain-alternative/?$ fishbrain-alternative.html [L,NC]
+RewriteRule ^navionics-alternative/?$ navionics-alternative.html [L,NC]
+RewriteRule ^fishing-points-alternative/?$ fishing-points-alternative.html [L,NC]
+
+# Custom error pages
+ErrorDocument 404 /index.html
+
+# Enable GZIP compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes

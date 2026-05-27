@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FishSmart Pro — The Fishing App That Shows You the Science</title>
+    <meta name="description" content="Tired of fake catch data and $90/yr subscriptions? FishSmart Pro uses a scientific bite engine with live USGS water temp, zero social features, and costs 60% less than Navionics. Try 3 full forecasts free.">
+    <meta property="og:title" content="FishSmart Pro — Scientific Fishing Intelligence">
+    <meta property="og:description" content="7-factor bite engine. Zero fake data. No spot burning. 60% less than Navionics. Try free.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://fishsmart-pro.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dist/tailwind.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is FishSmart Pro different from Fishbrain?","acceptedAnswer":{"@type":"Answer","text":"FishSmart Pro uses zero crowdsourced data. Fishbrain relies on community-reported catches which are frequently inaccurate. FishSmart Pro uses a scientific bite engine with 7+ environmental factors and live USGS water temperature."}},{"@type":"Question","name":"How is FishSmart Pro different from Navionics?","acceptedAnswer":{"@type":"Answer","text":"Navionics costs $49-90/year after Garmin acquisition doubled the price. FishSmart Pro is $29.99/year, 60-67% less. Navionics provides contour maps; FishSmart Pro provides species-specific lure recommendations and scientific bite scoring."}},{"@type":"Question","name":"Is the free tier actually useful?","acceptedAnswer":{"@type":"Answer","text":"Yes. 3 full AI forecast uses per session with bite score, reasoning, lure recommendations, depth guidance, 12-hour activity chart. Same quality as Pro."}},{"@type":"Question","name":"Will FishSmart Pro share my fishing spots?","acceptedAnswer":{"@type":"Answer","text":"No. Zero social features by design. No profiles, feeds, forums, share buttons, or location pins."}},{"@type":"Question","name":"Will the price increase like Navionics did?","acceptedAnswer":{"@type":"Answer","text":"Your price is locked for 12 months from your subscription date."}}]}
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0c4a6e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            font-family: "Rajdhani", system-ui, sans-serif;
+            color: #f3f4f6;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1,h2,h3,h4,h5,h6 { font-family: "Orbitron", system-ui, sans-serif; }
+        .gradient-text {
+            background: linear-gradient(90deg, #00f3ff, #00ffd9, #39ff14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00f3ff 0%, #00ffd9 100%);
+            box-shadow: 0 4px 15px rgba(0, 243, 255, 0.4);
+            color: #0f172a;
+            font-family: "Orbitron", sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(0, 243, 255, 0.6);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            color: #00f3ff;
+            font-family: "Orbitron", sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        .btn-secondary:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: rgba(0, 243, 255, 0.5);
+        }
+        .neon-border { border: 1px solid rgba(0, 243, 255, 0.2); }
+        .neon-border-strong { border: 1px solid rgba(0, 243, 255, 0.4); }
+        .quote-block { border-left: 3px solid #ef4444; }
+        .comparison-row:hover { background: rgba(0, 243, 255, 0.03); }
+        .glow-cyan { box-shadow: 0 0 20px rgba(0, 243, 255, 0.15); }
+        .screenshot-card {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .screenshot-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 243, 255, 0.15);
+            border-color: rgba(0, 243, 255, 0.3);
+        }
+        .stat-value { font-family: "Orbitron", system-ui, sans-serif; letter-spacing: 0.05em; }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAVIGATION -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/5">
+        <div class="container mx-auto px-6 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-7 h-7 bg-cyan-500 rounded-md flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <span class="font-bold text-white tracking-tight text-sm" style="font-family:Orbitron,sans-serif">FishSmart Pro</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+                <a href="#comparison" class="hover:text-cyan-400 transition-colors">Compare</a>
+                <a href="#pricing" class="hover:text-cyan-400 transition-colors">Pricing</a>
+                <a href="#faq" class="hover:text-cyan-400 transition-colors">FAQ</a>
+            </div>
+            <a href="https://fishsmart-pro-1.onrender.com" class="px-4 py-2 btn-primary rounded-lg text-xs tracking-wider uppercase">Get Your Free Bite Score →</a>
+        </div>
+    </nav>
+
+    <main>
+
+    <!-- HERO -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-cyan-900/20 via-transparent to-transparent opacity-50"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium mb-8 tracking-wider uppercase">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                7-Factor Scientific Engine · 20+ Freshwater Species
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-8">
+                Your fishing app is<br/><span class="gradient-text">lying to you.</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 font-light">
+                Fake catch data. Vague "activity percentages." $90/year subscriptions for features that used to be free. No wonder anglers call fishing apps "astrology for fishing."
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://fishsmart-pro-1.onrender.com" class="px-8 py-4 btn-primary rounded-xl font-bold transition-all transform hover:scale-105">Get Your Free Bite Score →</a>
+            </div>
+            <p class="mt-4 text-xs text-gray-400 tracking-wider uppercase">No sign-up required · Full quality · Not a stripped preview</p>
+        </div>
+
+        <div class="container mx-auto px-6 mt-16 max-w-5xl">
+            <div class="glass-panel p-3 rounded-3xl glow-cyan">
+                <div class="aspect-[16/9] rounded-2xl bg-gray-800 flex items-center justify-center overflow-hidden">
+                    <img src="assets/fish-app-01.png" alt="FishSmart Pro app showing scientific bite forecast with 7-factor engine" class="w-full h-full object-cover"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGITATE - REAL REDDIT PAIN -->
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center tracking-tight">Sound familiar?</h2>
+            <p class="text-gray-300 text-center mb-16 max-w-xl mx-auto font-light">Real quotes from r/Fishing, r/bassfishing, and r/FishingForBeginners—thousands of upvotes, zero solutions from the apps they're about.</p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="quote-block pl-4 mb-4">
+                        <p class="text-gray-300 italic text-sm leading-relaxed">"Followed its catch forecast for about a week and it does not accurately reflect the activity in any of my waters."</p>
+                    </div>
+                    <p class="text-xs text-gray-400">— r/bassfishing, on Fishbrain</p>
+                    <div class="mt-3 flex items-center gap-2 text-red-400 text-xs font-medium tracking-wider uppercase">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Inaccurate forecasts from black-box algorithms
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="quote-block pl-4 mb-4">
+                        <p class="text-gray-300 italic text-sm leading-relaxed">"Too many fake posts to really trust it for locations. Problem with the app is that it depends on people revealing their fishing spots."</p>
+                    </div>
+                    <p class="text-xs text-gray-400">— r/Fishing, on Fishbrain</p>
+                    <div class="mt-3 flex items-center gap-2 text-red-400 text-xs font-medium tracking-wider uppercase">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Crowdsourced data with zero integrity
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="quote-block pl-4 mb-4">
+                        <p class="text-gray-300 italic text-sm leading-relaxed">"Over double the subscription in a year is absolutely absurd—the best example of corporate greed."</p>
+                    </div>
+                    <p class="text-xs text-gray-400">— r/Fishing, on Navionics post-Garmin acquisition</p>
+                    <div class="mt-3 flex items-center gap-2 text-red-400 text-xs font-medium tracking-wider uppercase">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Price doubled overnight ($15 → $49–90/yr)
+                    </div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <div class="quote-block pl-4 mb-4">
+                        <p class="text-gray-300 italic text-sm leading-relaxed">"They have basically locked everything that used to be free behind a paywall. Functions more like a social media app than a genuine fishing tool."</p>
+                    </div>
+                    <p class="text-xs text-gray-400">— r/bassfishing, on Fishbrain</p>
+                    <div class="mt-3 flex items-center gap-2 text-red-400 text-xs font-medium tracking-wider uppercase">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Paywall creep + social media instead of fishing tool
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION + HOW IT WORKS (merged) -->
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">A different approach entirely</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto font-light">FishSmart Pro doesn't guess. It calculates—and then it shows you the work. From conditions to strategy in 30 seconds.</p>
+        </div>
+        <!-- How it works - 3 steps -->
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 max-w-5xl mb-16">
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto mb-6">
+                    <span class="text-2xl font-bold text-cyan-400 stat-value">1</span>
+                </div>
+                <h3 class="font-bold mb-3 tracking-tight">Pick your species & location</h3>
+                <p class="text-gray-300 text-sm font-light">Select from 20+ freshwater species. The app finds the nearest USGS water monitoring station and pulls live weather data.</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto mb-6">
+                    <span class="text-2xl font-bold text-cyan-400 stat-value">2</span>
+                </div>
+                <h3 class="font-bold mb-3 tracking-tight">Get your Bite Score</h3>
+                <p class="text-gray-300 text-sm font-light">The scientific engine calculates a 0–100 score from 7 environmental factors. Every score includes a human-readable explanation of <em>why</em>.</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto mb-6">
+                    <span class="text-2xl font-bold text-cyan-400 stat-value">3</span>
+                </div>
+                <h3 class="font-bold mb-3 tracking-tight">Fish smarter</h3>
+                <p class="text-gray-300 text-sm font-light">Get species-specific recommendations: lure type, color, depth, and presentation. Plus a 12-hour activity chart to plan your trip.</p>
+            </div>
+        </div>
+        <!-- Feature cards -->
+        <div class="container mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl">
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4 text-lg font-bold stat-value">7+</div>
+                <h3 class="font-bold mb-2 tracking-tight">Scientific Factors</h3>
+                <p class="text-gray-300 text-sm font-light">Metabolic efficiency, barometric pressure trends, wind, cloud cover, time of day, water clarity, live USGS water temperature.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="w-10 h-10 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="font-bold mb-2 tracking-tight">Live USGS Data</h3>
+                <p class="text-gray-300 text-sm font-light">Real water temperature from monitoring stations—not estimates. Station name and distance shown for source attribution.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </div>
+                <h3 class="font-bold mb-2 tracking-tight">Visible Reasoning</h3>
+                <p class="text-gray-300 text-sm font-light">Every forecast explains <em>why</em> the score is what it is. The AI narrates the science—it doesn't generate it. Verify against your own observations.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="w-10 h-10 rounded-lg bg-yellow-500/20 text-yellow-400 flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="font-bold mb-2 tracking-tight">30-Second Decision</h3>
+                <p class="text-gray-300 text-sm font-light">Bite score + species-specific lure, color, depth, and presentation. One tap. No scrolling through feeds or fake catch reports.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREENSHOT GALLERY -->
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">See it in action</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto font-light">Every screen built for the modern angler. Dark. Fast. Transparent.</p>
+        </div>
+        <div class="container mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl">
+            <div class="screenshot-card rounded-2xl overflow-hidden">
+                <img src="assets/fish-app-01.png" alt="FishSmart Pro bite score forecast with scientific reasoning" class="w-full aspect-[9/16] object-cover"/>
+            </div>
+            <div class="screenshot-card rounded-2xl overflow-hidden">
+                <img src="assets/fish-app-02.png" alt="Species-specific lure recommendations and depth guidance" class="w-full aspect-[9/16] object-cover"/>
+            </div>
+            <div class="screenshot-card rounded-2xl overflow-hidden">
+                <img src="assets/fish-app-03.png" alt="12-hour activity forecast chart" class="w-full aspect-[9/16] object-cover"/>
+            </div>
+            <div class="screenshot-card rounded-2xl overflow-hidden">
+                <img src="assets/fish-app-08.png" alt="20+ freshwater species selection" class="w-full aspect-[9/16] object-cover"/>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">Real anglers. Real frustration.</h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto font-light">Thousands of upvotes on Reddit confirm what every angler already knows—fishing apps are broken. Here's what they actually want.</p>
+        </div>
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 max-w-6xl">
+            <div class="glass-panel p-8 rounded-2xl border-t-2 border-t-green-500/30">
+                <div class="flex items-center gap-2 mb-4 text-green-400 text-xs font-bold tracking-wider uppercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    What anglers want
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"I want to know WHY the bite is good or bad so I learn over time—not just a magic number I can't verify."</p>
+                <p class="text-xs text-gray-400">— r/bassfishing</p>
+            </div>
+            <div class="glass-panel p-8 rounded-2xl border-t-2 border-t-green-500/30">
+                <div class="flex items-center gap-2 mb-4 text-green-400 text-xs font-bold tracking-wider uppercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    What anglers want
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"Problem with the app is that it depends on people revealing their fishing spots. Any longtime fisherman knows never to reveal their best spots."</p>
+                <p class="text-xs text-gray-400">— r/Fishing</p>
+            </div>
+            <div class="glass-panel p-8 rounded-2xl border-t-2 border-t-green-500/30">
+                <div class="flex items-center gap-2 mb-4 text-green-400 text-xs font-bold tracking-wider uppercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    What anglers want
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"Tell me exactly what lure to tie on, what color to use, at what depth, with what presentation—not generic advice."</p>
+                <p class="text-xs text-gray-400">— r/FishingForBeginners</p>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-10 text-center">
+            <p class="text-cyan-400 text-sm font-medium">FishSmart Pro was built to solve every one of these problems.</p>
+        </div>
+    </section>
+
+    <!-- COMPETITOR COMPARISON -->
+    <section id="comparison" class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">How we stack up</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto font-light">An honest comparison. We win on some things. Competitors win on others. Decide for yourself.</p>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl max-w-4xl mx-auto mb-12 border-cyan-500/20">
+                <p class="text-sm font-bold text-cyan-400 mb-2 tracking-wider uppercase">TL;DR</p>
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-white">Fishbrain</strong> excels at social fishing and catch sharing but struggles with data integrity and spot burning.
+                    <strong class="text-white">Navionics</strong> has the best contour maps but prices surged 200% post-acquisition.
+                    <strong class="text-white">Fishing Points</strong> offers simple bite forecasts but accuracy is widely questioned.
+                    <strong class="text-cyan-400">FishSmart Pro</strong> is built for anglers who want scientific transparency, privacy by design, and fair pricing—with zero crowdsourced data.
+                </p>
+            </div>
+            <div class="overflow-x-auto max-w-6xl mx-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-white/10">
+                            <th class="text-left py-4 px-4 text-gray-300 font-medium w-1/4">Feature</th>
+                            <th class="py-4 px-4 text-cyan-400 font-bold text-center">FishSmart Pro</th>
+                            <th class="py-4 px-4 text-gray-400 font-medium text-center">Fishbrain</th>
+                            <th class="py-4 px-4 text-gray-400 font-medium text-center">Navionics</th>
+                            <th class="py-4 px-4 text-gray-400 font-medium text-center">Fishing Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Bite scoring method</td>
+                            <td class="py-3 px-4 text-center text-cyan-300 font-medium">7-factor scientific engine with visible reasoning</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Black-box + crowdsourced catches</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Tidal/current, no freshwater focus</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Undisclosed "magic number"</td>
+                        </tr>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Water temperature</td>
+                            <td class="py-3 px-4 text-center text-green-400 font-medium">Live USGS stations</td>
+                            <td class="py-3 px-4 text-center text-gray-300">User-reported or estimates</td>
+                            <td class="py-3 px-4 text-center text-gray-300">SST saltwater only</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Estimates</td>
+                        </tr>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Lure recommendations</td>
+                            <td class="py-3 px-4 text-center text-green-400 font-medium">Species-specific: lure, color, depth, presentation</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Generic suggestions</td>
+                            <td class="py-3 px-4 text-center text-gray-300">None</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Basic</td>
+                        </tr>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Crowdsourced data</td>
+                            <td class="py-3 px-4 text-center text-green-400 font-medium">None by design</td>
+                            <td class="py-3 px-4 text-center text-red-400">Core feature—faked data reported</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Community edits</td>
+                            <td class="py-3 px-4 text-center text-gray-300">User reports</td>
+                        </tr>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Social features / spot sharing</td>
+                            <td class="py-3 px-4 text-center text-green-400 font-medium">Zero—no profiles, feeds, or pins</td>
+                            <td class="py-3 px-4 text-center text-red-400">Full social—spot burning culture</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Minimal</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Community features</td>
+                        </tr>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Data export</td>
+                            <td class="py-3 px-4 text-center text-green-400 font-medium">JSON + CSV export</td>
+                            <td class="py-3 px-4 text-center text-gray-300">No export</td>
+                            <td class="py-3 px-4 text-center text-gray-300">No export</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Limited</td>
+                        </tr>
+                        <tr class="comparison-row border-b border-white/5">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Contour / bathymetry maps</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Not included</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Basic depth maps</td>
+                            <td class="py-3 px-4 text-center text-green-400 font-medium">Industry-leading contour maps</td>
+                            <td class="py-3 px-4 text-center text-gray-300">Basic maps</td>
+                        </tr>
+                        <tr class="comparison-row">
+                            <td class="py-3 px-4 text-gray-300 font-medium">Annual price</td>
+                            <td class="py-3 px-4 text-center text-cyan-400 font-bold">$29.99/yr</td>
+                            <td class="py-3 px-4 text-center text-gray-400">~$83/yr</td>
+                            <td class="py-3 px-4 text-center text-gray-400 line-through">$49–90/yr</td>
+                            <td class="py-3 px-4 text-center text-gray-400">~$40/yr</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-400 text-center mt-4 max-w-4xl mx-auto">Navionics pricing crossed out reflects pre-acquisition price ($15 → $49–90 post-Garmin). Fishbrain Pro based on current annual plan. Fishing Points based on Pro tier. Prices verified as of 2025; check competitor sites for current rates.</p>
+        </div>
+    </section>
+
+    <!-- WHO SHOULD CHOOSE WHAT -->
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center tracking-tight">Who should choose what</h2>
+            <p class="text-gray-300 text-center mb-16 max-w-xl mx-auto font-light">We're not for everyone. Here's an honest breakdown.</p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="glass-panel p-8 rounded-2xl border-cyan-500/20">
+                    <h3 class="text-xl font-bold mb-6 text-cyan-400 tracking-tight">Choose FishSmart Pro if:</h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> You want to know <strong class="text-white">why</strong> fish will bite, not just if</li>
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> You refuse to share your spots on social fishing apps</li>
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> You're tired of "magic number" forecasts you can't verify</li>
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> You want species-specific lure, depth, and presentation advice</li>
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> You fish freshwater and want live USGS water temperature data</li>
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> You want to export your forecast history (not locked in)</li>
+                        <li class="flex gap-3"><span class="text-cyan-400 mt-0.5">✓</span> $29.99/yr sounds fair—$90/yr does not</li>
+                    </ul>
+                </div>
+                <div class="glass-panel p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-6 text-gray-400 tracking-tight">Choose a competitor if:</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex gap-3"><span class="text-gray-400 mt-0.5">→</span> <div><strong class="text-gray-300">Fishbrain:</strong> You want a social fishing community, enjoy sharing catches, and discovering spots from other anglers</div></li>
+                        <li class="flex gap-3"><span class="text-gray-400 mt-0.5">→</span> <div><strong class="text-gray-300">Navionics:</strong> You need detailed bathymetric contour maps for boat navigation and are willing to pay $49–90/yr</div></li>
+                        <li class="flex gap-3"><span class="text-gray-400 mt-0.5">→</span> <div><strong class="text-gray-300">Fishing Points:</strong> You want a simple map-based fishing log with basic forecasts and don't mind accuracy limitations</div></li>
+                        <li class="flex gap-3"><span class="text-gray-400 mt-0.5">→</span> <div><strong class="text-gray-300">Saltwater fishing:</strong> FishSmart Pro is freshwater-only. Saltwater anglers should look elsewhere for now</div></li>
+                        <li class="flex gap-3"><span class="text-gray-400 mt-0.5">→</span> <div><strong class="text-gray-300">Catch logging:</strong> FishSmart Pro is a forecasting tool, not a catch journal</div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center mb-6">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">Simple pricing. No tricks.</h2>
+            <p class="text-gray-400 text-lg font-light">No feature tiers. No paywall creep. One binary choice: free or unlimited.</p>
+        </div>
+        <div class="container mx-auto px-6 mb-12">
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+                <div class="flex items-center gap-2 text-gray-300"><span class="line-through">Fishbrain Pro ~$83/yr</span></div>
+                <div class="flex items-center gap-2 text-gray-300"><span class="line-through">Navionics $49–90/yr</span></div>
+                <div class="flex items-center gap-2 text-gray-300"><span class="line-through">Fishing Points ~$40/yr</span></div>
+                <div class="text-gray-700">|</div>
+                <div class="flex items-center gap-2 text-cyan-400 font-bold stat-value">FishSmart Pro $29.99/yr</div>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 max-w-5xl">
+            <div class="glass-panel p-10 rounded-3xl border-white/10">
+                <h3 class="text-xl font-bold mb-2 tracking-tight">Free</h3>
+                <div class="text-4xl font-extrabold mb-2 stat-value">$0</div>
+                <p class="text-gray-400 text-xs mb-6 tracking-wider uppercase">3 full forecasts per session</p>
+                <ul class="text-gray-300 space-y-3 mb-10 text-sm">
+                    <li class="flex gap-2">✓ Scientific bite score (0–100)</li>
+                    <li class="flex gap-2">✓ Full reasoning (not a preview)</li>
+                    <li class="flex gap-2">✓ AI lure + depth strategy</li>
+                    <li class="flex gap-2">✓ 12-hour activity chart</li>
+                    <li class="flex gap-2">✓ JSON/CSV export</li>
+                </ul>
+                <a href="https://fishsmart-pro-1.onrender.com" class="block w-full py-3 text-center bg-slate-800 hover:bg-slate-700 rounded-xl font-bold transition-all text-sm tracking-wider uppercase">Get Your Free Bite Score →</a>
+            </div>
+            <div class="glass-panel p-10 rounded-3xl border-white/10">
+                <div class="absolute top-0 right-0 bg-slate-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg tracking-wider uppercase">Cancel Anytime</div>
+                <h3 class="text-xl font-bold mb-2 tracking-tight">Pro Monthly</h3>
+                <div class="text-4xl font-extrabold mb-2 stat-value">$4.99<span class="text-sm text-gray-300 font-normal">/mo</span></div>
+                <p class="text-gray-400 text-xs mb-6 tracking-wider uppercase">Cancel anytime</p>
+                <ul class="text-gray-400 space-y-3 mb-10 text-sm">
+                    <li class="flex gap-2 text-cyan-400 font-medium">✓ Unlimited AI forecasts</li>
+                    <li class="flex gap-2">✓ All scientific insights</li>
+                    <li class="flex gap-2">✓ 20+ freshwater species</li>
+                    <li class="flex gap-2">✓ Multi-device restore via email</li>
+                    <li class="flex gap-2">✓ Persistent forecast history</li>
+                </ul>
+                <a href="https://fishsmart-pro-1.onrender.com" class="block w-full py-3 text-center bg-slate-800 hover:bg-slate-700 rounded-xl font-bold transition-all text-sm tracking-wider uppercase">Subscribe →</a>
+            </div>
+            <div class="glass-panel p-10 rounded-3xl border-cyan-500/40 ring-2 ring-cyan-500/20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-cyan-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg tracking-wider uppercase">Most Popular</div>
+                <h3 class="text-xl font-bold mb-2 tracking-tight">Pro Yearly</h3>
+                <div class="text-4xl font-extrabold mb-1 stat-value">$29.99<span class="text-sm text-gray-300 font-normal">/yr</span></div>
+                <div class="text-green-400 text-xs font-bold mb-6 tracking-wider">~$2.50/mo — 50% less than monthly</div>
+                <ul class="text-gray-400 space-y-3 mb-10 text-sm">
+                    <li class="flex gap-2 text-cyan-400 font-medium">✓ Everything in Monthly</li>
+                    <li class="flex gap-2">✓ Price locked for 12 months</li>
+                    <li class="flex gap-2">✓ Save ~$30 vs monthly</li>
+                    <li class="flex gap-2">✓ Export all history</li>
+                    <li class="flex gap-2">✓ Early beta access</li>
+                </ul>
+                <a href="https://fishsmart-pro-1.onrender.com" class="block w-full py-3 text-center btn-primary rounded-xl font-bold transition-all shadow-lg text-sm tracking-wider uppercase">Go Annual →</a>
+            </div>
+        </div>
+        <p class="text-center text-xs text-gray-400 mt-8">Prices defined via Stripe. Your price is locked for 12 months from subscription date—if we ever change pricing, existing subscribers keep their rate.</p>
+        <div class="container mx-auto px-6 mt-12 max-w-4xl">
+            <div class="glass-panel p-6 rounded-2xl flex flex-wrap items-center justify-center gap-8">
+                <div class="flex items-center gap-2 text-gray-400 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <span>Price locked for 12 months</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>No credit card for free tier</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Cancel anytime — no questions</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400 text-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Export your data anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OBJECTION BUSTERS -->
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center tracking-tight">Yeah, but...</h2>
+            <p class="text-gray-300 text-center mb-16 max-w-xl mx-auto font-light">The objections we hear most—and the honest answers.</p>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="font-bold text-red-400 text-sm mb-3 tracking-wider uppercase">"I don't trust AI for fishing advice."</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">The AI doesn't calculate the bite score. A scientific engine does—metabolic efficiency curves, pressure trend classification (derived from hPa/hr rate), species-specific thermal performance. The AI only translates engine data into readable strategy. And the engine's reasoning is shown verbatim so you can verify it.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="font-bold text-red-400 text-sm mb-3 tracking-wider uppercase">"I already know my spots—I don't need an app."</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">FishSmart Pro doesn't tell you <em>where</em> to fish. It tells you <em>how</em> to fish today—what to throw, at what depth, with what presentation—based on current conditions at your spot. Knowing the spot isn't the same as knowing the strategy.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="font-bold text-red-400 text-sm mb-3 tracking-wider uppercase">"Another subscription? I already pay for Fishbrain/Navionics."</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">$29.99/yr is 60–67% less than Navionics. Try 3 full forecasts free right now—the free tier isn't crippled. If it doesn't help you catch more fish, you've lost nothing.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="font-bold text-red-400 text-sm mb-3 tracking-wider uppercase">"Will the price go up like Navionics did?"</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed font-light">Your price is locked for 12 months from your subscription date. If we ever change pricing, existing subscribers keep their original rate. We're not Garmin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center tracking-tight">Frequently asked questions</h2>
+            <div class="space-y-6">
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-bold text-sm pr-4">How is FishSmart Pro different from Fishbrain?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-gray-300 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed font-light">FishSmart Pro uses zero crowdsourced data—no user-submitted catches, no location pins, no social features. Fishbrain relies on community-reported catches which are frequently inaccurate, fabricated, or moved to wrong locations. FishSmart Pro instead uses a scientific bite engine with 7+ environmental factors and live USGS water temperature data. Every forecast shows the reasoning behind the score.</div>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-bold text-sm pr-4">How is FishSmart Pro different from Navionics?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-gray-300 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed font-light">Navionics is primarily a marine navigation app that costs $49–90/year after Garmin's acquisition doubled the price. FishSmart Pro is a fishing-specific intelligence tool at $29.99/year—60-67% less. Navionics provides contour maps and navigation; FishSmart Pro provides species-specific lure recommendations, depth guidance, and scientific bite scoring for freshwater. They solve different problems.</div>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-bold text-sm pr-4">Is the free tier actually useful?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-gray-300 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed font-light">Yes. You get 3 full AI forecast uses per session—complete with bite score, scientific reasoning, species-specific lure recommendations, depth guidance, 12-hour activity chart, and safety conditions. It's the same forecast quality as Pro, not a stripped-down preview.</div>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-bold text-sm pr-4">Will FishSmart Pro share my fishing spots?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-gray-300 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed font-light">No. FishSmart Pro has zero social features by design—no profiles, no feeds, no forums, no share buttons, no location pins. There are no database tables for user fishing data. Your spots stay yours.</div>
+                </div>
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden');this.querySelector('svg').classList.toggle('rotate-180')" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-bold text-sm pr-4">Will the price increase like Navionics did?</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-gray-300 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-sm text-gray-400 leading-relaxed font-light">Your price is locked for 12 months from your subscription date. If pricing ever changes, existing subscribers keep their original rate.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center max-w-3xl">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 tracking-tight">3 free forecasts.<br/><span class="gradient-text">Real science. Zero BS.</span></h2>
+            <p class="text-gray-400 text-lg mb-10 font-light">Full-quality forecasts, free, right now. Same bite engine, same reasoning, same lure recommendations as Pro. No sign-up wall. If it doesn't help, you've lost nothing.</p>
+            <a href="https://fishsmart-pro-1.onrender.com" class="inline-block px-10 py-4 btn-primary rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg text-lg tracking-wider uppercase">Get Your Free Bite Score →</a>
+            <p class="mt-4 text-xs text-gray-400 tracking-wider uppercase">Works on any browser · Installable as an app · Available on Google Play</p>
+        </div>
+    </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-gray-300">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-cyan-500 rounded-lg"></div>
+                <span class="font-bold text-white tracking-tight">FishSmart Pro</span>
+            </div>
+            <div class="flex gap-8 text-sm">
+                <a href="https://fishsmart-pro-1.onrender.com/privacy.html" class="hover:text-cyan-400 transition-colors">Privacy</a>
+                <a href="mailto:support@fishsmart-pro.com" class="hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 glass-panel border-t border-white/10 p-3 md:hidden">
+        <div class="flex items-center gap-3">
+            <div class="flex-1">
+                <p class="text-white text-xs font-bold">Get your free bite score</p>
+                <p class="text-gray-300 text-[10px]">No signup · Full quality</p>
+            </div>
+            <a href="https://fishsmart-pro-1.onrender.com" class="px-5 py-2 btn-primary rounded-lg text-xs tracking-wider uppercase">Try Free →</a>
+        </div>
+    </div>
+</body>
+</html>
